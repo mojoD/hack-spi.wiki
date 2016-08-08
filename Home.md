@@ -4,9 +4,9 @@
 Welcome to the Midiot for Sonic Pi.  The Midiot is a suite of programs that can be viewed as an extension to Sonic Pi.  It adds the ability to play complete Midi files or portions of Midi files using Soundfont instruments from within Sonic Pi.  Say something about sonic pi....
 
 ### Midiot Suite of Programs
-+ sf2sonicpi.rb - decompiles soundfont files and builds soundfont instruments for use in Sonic Pi.
-+ midi2sonicpi.rb - reads midi files and generates ruby code that is loaded into sonic pi to play the midi files
-+ MidiBaseProgram.rb - the extension or "plug-in" that is loaded into Sonic Pi to be able to play midi using Soundfonts
++ sf2sonicpi.rb - decompiles soundfont files & build soundfont based instruments for use in Sonic Pi.
++ midi2sonicpi.rb - reads midi files and generates ruby code for sonic pi to play them
++ MidiBaseProgram.rb - the extension or "plug-in" that is loaded into Sonic Pi and provides the functionality 
 
 ## Architecture and Flow
 ![Architecture](https://github.com/mojoD/midiloops/blob/master/midiothighlevelarchitecture.jpg)

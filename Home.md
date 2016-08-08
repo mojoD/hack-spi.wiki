@@ -26,7 +26,7 @@ A series of short YouTube Videos have been creates as a Tutorials to show you ho
 + Use a Soundfont based instrument in traditional "Live Coding" (i.e. not using midi)
 + Mix traditional "Live Coding" and Midi using Midi-Loops to get the best of both worlds
 
-The rest of the Wiki will include a user manual and detailed technical documentation describing how the various pieces of software work behind the scenes to add midi and Soundfont features to Sonic Pi.  This will include detailed documentation on how Soundfonts work, as well as, how Midi works within the Midiot.
+The rest of the Wiki will include user manuals and detailed technical documentation describing how the various pieces of software work behind the scenes to add midi and Soundfont features to Sonic Pi.  This will include detailed documentation on how Soundfonts work, as well as, how Midi works within the Midiot.
 
 ## Table of Contents
 + Soundfont and sf2sonicpi Manual

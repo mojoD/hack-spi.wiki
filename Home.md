@@ -20,8 +20,8 @@ The basic flow for utilizing the Midiot is:
 The Midiot was not designed to be just a midi player running in Sonic Pi and playing midi songs.  While it can certainly do this, the goal was to develop an extension to Sonic Pi that would be used by people doing **"live coding"** to develop music with the added power of being able to use Soundfont instruments and midi songs, an individual midi track or a portion of a midi track.    
 
 A series of short YouTube Videos have been creates as a Tutorials to show you how to:
-+ Read Soundfont files (.sf2) and build the Soundfont based instruments that are then used in Sonic Pi
-+ Read a Midi file and generate ruby code that will play an entire midisong or individual single tracks per instrument
++ Read Soundfont files (.sf2) and build the Soundfont based instruments used in Sonic Pi
++ Read a Midi file and generate ruby code that plays the Midi file or a just a portion of it
 + Play the Midi Song or a Midi Track in Sonic Pi
 + Use a Soundfont based instrument in traditional "Live Coding" (i.e. not using midi)
 + Mix traditional "Live Coding" and Midi using Midi-Loops to get the best of both worlds

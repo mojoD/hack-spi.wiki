@@ -31,4 +31,4 @@ The rest of the Wiki will include a user manual and detailed technical documenta
 ## Table of Contents
 + Soundfont and sf2sonicpi Manual
 + Midi and midi2sonicpi Manual
-+ Using Midiot in Sonic Pi
++ Using Midiot in Sonic Pi Manual

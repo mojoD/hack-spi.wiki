@@ -52,12 +52,14 @@ There are many other options for the instrument command that are primarily used 
 + gmPathDir - path to the folder where the Soundfont library converted for Sonic Pi files are 
 + amp - volume to play the instrument
 + attack - duration of the attack phase of the envelope
-+ decay - 
-+ sustain -
-+ release - 
-+ lpf - 
-+ hpf - 
-+ bpm - 
-+ pan - 
++ decay - duration of the decay phase of the envelope
++ sustain - duration of the sustain phase of the envelope 
++ release - duration of the release phase of the envelope
++ lpf - Low pass filter cutoff value. A MIDI note representing the highest frequencies to be present in the sound. 
++ hpf - high pass filter cutoff value. A midi note representing the lowest frequencies to be excluded in the sound.
++ bpm - the beats per measure in the song.
++ pan - position of the sound in stereo.  -1 is full left, 0 is the middle and 1 is full right.
+
+
 
 

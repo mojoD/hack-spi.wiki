@@ -13,4 +13,7 @@ The Midiot adds few major features to the functionality of Sonic Pi.  These are 
 + readMidiLoop:  reads a Midi file into Sonic Pi that can be played using Instrument or midiSynth
 + midiSynth: used to play an imported Midi file using Sonic Pi synths  
 
+### The instrument command
+The instrument command is used much like you currently use sample, synth or play commands.  It can be used to play a note using a Soundfont file instrument.  The note can be played for midi note 0 to 127 and can be any duration.  Most Soundfont instruments are based on samples that sound very realistic, so, the instrument command is very beneficial when wanting to use Sonic Pi to play something sounds like live musicians playing traditional instruments.  
+
   

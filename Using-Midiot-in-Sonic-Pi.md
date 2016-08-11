@@ -196,9 +196,13 @@ If you loaded the AllTracks.rb file, each track would be a live loop and the fol
       instrument midiIn, gmBank: "128", gmPatch: "000", gmPathDir: gmPathDir, bpm: bpm, amp: 1.3, release: 0.0, lpf: 128.0
       sleep 1
     end
-
 ``` 
 
+### The midisynth command 
+
+You have seen using the instrument command to play midi songs, midi tracks or midi loops.  The midisynth command enables you to play midi arrays using the Sonic Pi synths.  The format of the midisynth command is:
+
+midisynth synthnaay,
 
 
 

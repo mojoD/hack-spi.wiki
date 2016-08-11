@@ -226,3 +226,5 @@ The other options for midisynth are the same as they are for the Sonic Pi synth 
 ### Summary
 
 The Midiot implemented three commands for Sonic Pi (instrument, readMidiLoop and midisynth) to enable you to play Soundfont based instruments and midi within Sonic Pi.  This opens up a bunch of new uses of sonic Pi for more traditional music, as well as, another option when doing Live Coding electronic performances.
+
+Check out the [youtube playlist](https://www.youtube.com/playlist?list=PLYuaqec79vK7t49cBIiNMy7XIjdaytAnZ) for examples of *"The Midiot"* in action playing midi songs, midi tracks and used in live coding with partial midi tracks.

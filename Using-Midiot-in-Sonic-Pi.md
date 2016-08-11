@@ -51,7 +51,7 @@ The next feature is what sets apart the instrument command from the native sampl
 There are many other options for the instrument command that are primarily used to "shape" the sound of the instrument above and beyond the basic sample that is loaded.  These options are optional and include:
 + gmPathDir - path to the folder where the Soundfont library converted for Sonic Pi files are 
 + amp - volume to play the instrument
-+ attack - 
++ attack - duration of the attack phase of the envelope
 + decay - 
 + sustain -
 + release - 

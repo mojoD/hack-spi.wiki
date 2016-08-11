@@ -1,7 +1,9 @@
 These are the Soundfont Instruments that have been converted from the 32MbGMStereo.sf2 file for use in the Midiot Sonic Pi extension.  This converted Soundfont file can be downloaded [here](https://www.dropbox.com/sh/4ws4o6omrbazn0r/AAC_UlC8wWJdkFjLHjT7Qhz6a?dl=0).  These patches are all in gmBank "000".
 
 000 - Acoustic Grand Piano
+
 001 - Bright Acoustic Piano 
+
 002 - Electric Grand Piano 
 003 - Honky-tonk Piano 
 004 - Electric Piano 1 

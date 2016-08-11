@@ -8,7 +8,7 @@ The Midiot is a ruby program that gives you the ability to play Soundfont instru
 The Midiot can be viewed as an extension to Sonic Pi.  It is not part of the base code of Sonic Pi and since there is not yet an established framework for plug-ins for Sonic Pi the ruby code for the Midiot must be loaded into a Sonic Pi buffer in order to use it.  You do this by opening Sonic Pi and going to a buffer (typically I use buffer 0) and loading MidiotBaseProgram.rb into the buffer.  After it has loaded you run it by pushing the run button at the top.  This loads the Midiot ruby code into memory for you to utilize the features using other buffers to play your song.
 
 ### Basic Features of The Midiot
-The Midiot adds few major features to the functionality of Sonic Pi.  These are implemented as new commands in Sonic Pi.  The new commands are:  
+The Midiot adds a few major features to the functionality of Sonic Pi.  These are implemented as new commands in Sonic Pi.  The new commands are:  
 + instrument: like synth or sample command, but, plays a Soundfont Instrument 
 + readMidiLoop:  reads a Midi file into Sonic Pi that can be played using Instrument or midiSynth
 + midiSynth: used to play an imported Midi file using Sonic Pi synths  

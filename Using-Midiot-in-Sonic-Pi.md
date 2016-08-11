@@ -14,6 +14,12 @@ The Midiot adds few major features to the functionality of Sonic Pi.  These are 
 + midiSynth: used to play an imported Midi file using Sonic Pi synths  
 
 ### The instrument command
-The instrument command is used much like you currently use sample, synth or play commands.  It can be used to play a note using a Soundfont file instrument.  The note can be played for midi note 0 to 127 and can be any duration.  Most Soundfont instruments are based on samples that sound very realistic, so, the instrument command is very beneficial when wanting to use Sonic Pi to play something that sounds like live musicians playing traditional instruments.  
+The instrument command is used much like you currently use sample, synth or play commands.  It can be used to play a note using a Soundfont file instrument.  The note can be played for midi note 0 to 127 and can be any duration.  Most Soundfont instruments are based on samples that sound very realistic, so, the instrument command is very beneficial when wanting to use Sonic Pi to play something that sounds like live musicians playing traditional instruments.  The most basic format of the instrument command is:
 
-  
+**instrument** what_to_play    
+
+The what_to_play is either a midi note number, symbol or a midiArray.  
+```ruby
+    instrument 60 # plays a C4 note using the default Soundfont instrument of piano.  Like "play 60" plays a beep
+    instrument :C4 # plays the same C4 note on the Soundfont Piano instrument 
+```  

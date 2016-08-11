@@ -10,6 +10,7 @@ The Midiot can be viewed as an extension to Sonic Pi.  It is not part of the bas
 ### Basic Features of The Midiot
 The Midiot adds few major features to the functionality of Sonic Pi.  These are implemented as new commands in Sonic Pi.  The new commands are:  
 + instrument: like synth or sample command, but, plays a Soundfont Instrument 
-+ Build   
++ readMidiLoop:  reads a Midi file into Sonic Pi that can be played using Instrument or midiSynth
++ midiSynth: used to play an imported Midi file using Sonic Pi synths  
 
   

@@ -120,5 +120,6 @@ In Live Coding performances you probably wouldn't want to play the whole midi tr
 
 As stated earlier when you run the midi2sonicpi program a number of ruby files and midiloop (.mloop) files are generated.  The following is an example of the files generated from running the midi2sonicpi program against the midi version of the classic song Georgia by Ray Charles.
 
+![](https://github.com/mojoD/midiloops/blob/master/2016-08-11%2011_38_15-georgia.png)
 
 

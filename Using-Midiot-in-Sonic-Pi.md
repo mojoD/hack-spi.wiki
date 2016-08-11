@@ -70,9 +70,9 @@ The following is tje setup for using instruments in Sonic Pi passing all the opt
     bpm = getBPM(mloopDir).to_i * 2.0
     use_bpm bpm
 
-live_loop :demo1 do  
-  instrument midiIn,duration: 1.0, gmBank: "000", gmPatch: "017", gmPathDir: "C:/Users/Michael Sutton/Midiloop/default/", amp: 1.0, attack: 0.01, decay: 0.3, sustain: 0.5, release: 1.0, lpf: 128, hpf: 1, bpm: 60, pan: 0.0
-sleep 2 #half notes
+    live_loop :demo1 do  
+    instrument midiIn,duration: 1.0, gmBank: "000", gmPatch: "017", gmPathDir: "C:/Users/Michael Sutton/Midiloop/default/", amp: 1.0, attack: 0.01, decay: 0.3, sustain: 0.5, release: 1.0, lpf: 128, hpf: 1, bpm: 60, pan: 0.0
+    sleep 2 #half notes
 end
 ```
 

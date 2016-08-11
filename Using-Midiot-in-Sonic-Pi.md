@@ -221,3 +221,8 @@ The following code is typical of using midisynth to play a track.
     end
 ```
 
+The other options for midisynth are the same as they are for the Sonic Pi synth commands as the midisynth command utilizes the synth command to play the midi array.
+
+### Summary
+
+The Midiot implemented three commands for Sonic Pi (instrument, readMidiLoop and midisynth) to enable you to play Soundfont based instruments and midi within Sonic Pi.  This opens up a bunch of new uses of sonic Pi for more traditional music, as well as, another option when doing Live Coding electronic performances.

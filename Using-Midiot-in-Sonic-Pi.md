@@ -60,6 +60,21 @@ There are many other options for the instrument command that are primarily used 
 + bpm - the beats per measure in the song.
 + pan - position of the sound in stereo.  -1 is full left, 0 is the middle and 1 is full right.
 
+All the above options except for gmPathDir are similar to the options available in the native sample command in Sonic Pi and work basically in the same manner.  They don't utilize the sample command synthdef in supercollider however.  The instrument command utilizes a new synthdef (sonic-pi-wav_looper) that was created in supercollider to support the Midiot.  You can look at the Technical Section of this Wiki if you are interested in how this works behind the scenes.  Since it uses a new synth def, this must be loaded using the load_synthdefs command.  See the Installation section to see how you load the synthdefs into a directory to use in Sonic Pi.
+
+The following is tje setup for using instruments in Sonic Pi passing all the options.
+
+```ruby
+    gmPathDir = "C:/Users/Michael Sutton/Midiloop/default/"
+    load_synthdefs "C:/Users/Michael Sutton/Desktop/my-synths/"
+    bpm = getBPM(mloopDir).to_i * 2.0
+    use_bpm bpm
+
+live_loop :demo1 do  
+  instrument midiIn,duration: 1.0, gmBank: "000", gmPatch: "017", gmPathDir: "C:/Users/Michael Sutton/Midiloop/default/", amp: 1.0, attack: 0.01, decay: 0.3, sustain: 0.5, release: 1.0, lpf: 128, hpf: 1, bpm: 60, pan: 0.0
+sleep 2 #half notes
+end
+```
 
 
 

@@ -62,7 +62,7 @@ There are many other options for the instrument command that are primarily used 
 
 All the above options except for gmPathDir are similar to the options available in the native sample command in Sonic Pi and work basically in the same manner.  They don't utilize the sample command synthdef in supercollider however.  The instrument command utilizes a new synthdef (sonic-pi-wav_looper) that was created in supercollider to support the Midiot.  You can look at the Technical Section of this Wiki if you are interested in how this works behind the scenes.  Since it uses a new synth def, this must be loaded using the load_synthdefs command.  See the Installation section to see how you load the synthdefs into a directory to use in Sonic Pi.
 
-The following is tje setup for using instruments in Sonic Pi passing all the options.
+The following is the setup for using instruments in Sonic Pi passing all the options.
 
 ```ruby
     gmPathDir = "C:/Users/Michael Sutton/Midiloop/default/"

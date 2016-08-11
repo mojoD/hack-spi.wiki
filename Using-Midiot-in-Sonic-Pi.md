@@ -19,14 +19,45 @@ The instrument command is used much like you currently use sample, synth or play
 **instrument** what_to_play    
 
 The what_to_play is either a midi note number, symbol or a midiArray.  
+
 ```ruby
     instrument 60 # plays a C4 note using the default Soundfont instrument of piano.  Like "play 60" plays a beep
     instrument :C4 # plays the same C4 note on the Soundfont Piano instrument 
 ```  
 The next option is to change the instrument used.  In the general midi format (GM 1 Sound Set) there is the concept of patches and banks.  A patch is from 000 to 127 (128 instruments) and the bank number represents a group of patches.  So, you might have one bank for certain types of instruments and another bank for another group of instruments.  Most Soundfont libraries have at least two banks.  Bank "000" for musical instruments (piano, guitar, strings, etc) and bank "128" for drum kits.  
-The combination of Bank and Patch will point to the instrument to use.  
+
+The combination of Bank and Patch will point to the instrument to use.  If you don't specify the gmBank it assumes it is bank "000".  
+
 ```ruby
     instrument 60, gmBank: "000", gmPatch: "000"  # plays a C4 note using the Grand Piano Soundfont Instrument
-    instrument :D3, gmBank: "000", gmPatch: "045"  # plays the D3 note using Pizzicato Strings 
+    instrument :D3, gmPatch: "045"  # plays the D3 note using Pizzicato Strings (assumes gmBank is 000) 
     instrument :35, gmBank: "128", gmPatch: "000"  # plays the bass drum as note numbers in drumkits are specific drums
+```
+
+In addition to playing a single note, you can play a group of notes just like you would when using the play command in Sonic Pi. 
+
+```ruby
+    randomNotes = ([60, 67, 39, 75]).choose # randomly choose one of four notes
+    instrument randomNotes, gmPatch: "018" # random notes played on a Rock Organ 
 ```   
+
+The next feature is what sets apart the instrument command from the native sample command.  It is the duration command.  It is the duration in beats that you want to play the note.  This is especially useful when the note you want to play is longer than the length of the sample size being used.  It will lengthen or shorten the length the note is played without changing the pitch.
+
+```ruby
+    instrument :C4, gmPatch: "018", duration: 2 # C4 note played on a Rock Organ for two beats (half note)
+    instrument :D3, gmPatch: "018", duration: 0.25 # D3 sixteenth note played on a Rock Organ 
+``` 
+
+There are many other options for the instrument command that are primarily used to "shape" the sound of the instrument above and beyond the basic sample that is loaded.  These options are optional and include:
++ gmPathDir - path to the folder where the Soundfont library converted for Sonic Pi files are 
++ amp - volume to play the instrument
++ attack - 
++ decay - 
++ sustain -
++ release - 
++ lpf - 
++ hpf - 
++ bpm - 
++ pan - 
+
+

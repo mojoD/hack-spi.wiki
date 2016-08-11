@@ -1,6 +1,6 @@
 # Overview
 
-The Midiot is a ruby program that gives you the ability to play Soundfont instruments and midi files in Sonic Pi.  Soundfont instruments provide a library of General Midi Instruments (127 instruments in most libraries).  These instruments contain the full 127 note range which can be played/stretched to any duration without changing the pitch of note being played.  This means that you could play a whole note of a piano and it would last for then entire 4 beats of a loop inside of Sonic Pi.  In addition to the power of Soundfont instruments, the Midiot gives you the ability to play entire Midi Songs, a track from a Midi Song or a portion of a Midi Song called a Midi-Loop in sonic Pi instead of playing a single note.  The Midi capability can be played on a Soundfont instrument or existing Sonic Pi synths. 
+The Midiot is a ruby program that gives you the ability to play Soundfont instruments and midi files in Sonic Pi.  Soundfont instruments provide a library of General Midi Instruments (128 instruments in most libraries).  These instruments contain the full 127 note range which can be played/stretched to any duration without changing the pitch of note being played.  This means that you could play a whole note of a piano and it would last for then entire 4 beats of a loop inside of Sonic Pi.  In addition to the power of Soundfont instruments, the Midiot gives you the ability to play entire Midi Songs, a track from a Midi Song or a portion of a Midi Song called a Midi-Loop in sonic Pi instead of playing a single note.  The Midi capability can be played on a Soundfont instrument or existing Sonic Pi synths. 
 
 
 ## Running The Midiot 
@@ -14,7 +14,7 @@ The Midiot adds few major features to the functionality of Sonic Pi.  These are 
 + midiSynth: used to play an imported Midi file using Sonic Pi synths  
 
 ### The instrument command
-The instrument command is used much like you currently use sample, synth or play commands.  It can be used to play a note using a Soundfont file instrument.  The note can be played for midi note 0 to 127 and can be any duration.  Most Soundfont instruments are based on samples that sound very realistic, so, the instrument command is very beneficial when wanting to use Sonic Pi to play something that sounds like live musicians playing traditional instruments.  The most basic format of the instrument command is:
+The instrument command is used much like you currently use sample, synth or play commands.  It can be used to play a note using a Soundfont file instrument.  The note can be played for midi note 1 to 127 and can be any duration.  Most Soundfont instruments are based on samples that sound very realistic, so, the instrument command is very beneficial when wanting to use Sonic Pi to play something that sounds like live musicians playing traditional instruments.  The most basic format of the instrument command is:
 
 **instrument** what_to_play    
 
@@ -23,3 +23,10 @@ The what_to_play is either a midi note number, symbol or a midiArray.
     instrument 60 # plays a C4 note using the default Soundfont instrument of piano.  Like "play 60" plays a beep
     instrument :C4 # plays the same C4 note on the Soundfont Piano instrument 
 ```  
+The next option is to change the instrument used.  In the general midi format (GM 1 Sound Set) there is the concept of patches and banks.  A patch is from 000 to 127 (128 instruments) and the bank number represents a group of patches.  So, you might have one bank for certain types of instruments and another bank for another group of instruments.  Most Soundfont libraries have at least two banks.  Bank "000" for musical instruments (piano, guitar, strings, etc) and bank "128" for drum kits.  
+The combination of Bank and Patch will point to the instrument to use.  
+```ruby
+    instrument 60, gmBank: "000", gmPatch: "000"  # plays a C4 note using the Grand Piano Soundfont Instrument
+    instrument :D3, gmBank: "000", gmPatch: "045"  # plays the D3 note using Pizzicato Strings 
+    instrument :35, gmBank: "128", gmPatch: "000"  # plays the bass drum as note numbers in drumkits are specific drums
+```   

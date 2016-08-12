@@ -59,12 +59,14 @@ How to read the comma delimited midiloop file:
 
 **Instrument Changes**
 0,0,000,000,     Acoustic Grand Piano
+
 format: midi channel, tick to send the instrument change message, Midi Bank Number, Midi Patch Number, Instrument Name
 
 **Controller Changes**
 0,0,Volume,115
 0,22,Chorus Depth,75
 0,0,Pan,80
+
 format: midi channel, tick to send the controller change message, Effect, Effect Level
 
 **Notes**
@@ -77,6 +79,7 @@ format: midi channel, tick to send the controller change message, Effect, Effect
 0,2400,480,144,232,72,120
 0,2640,240,144,252,69,120
 0,2880,240,144,472,74,120
+
 format: midi channel, tick position in song, ticks since last note, not used, note duration, note pitch, note velocity
 
 This information is stored in a midiArray using the readMidiLoop command.  It is then passed to the instrument command which is the code that takes care of playing the song.  A deeper dive into how this is done is available in the technical details section of the Wiki.  In essence, the midiloop file uses the program change information to set the midi bank and patch for the instrument command, uses the controller information to send arguments to the SynthCollider software synthesizer for the synthdefs being used and finally loops through the notes information to play the notes and execute the corresponding sleep commands in Sonic Pi.

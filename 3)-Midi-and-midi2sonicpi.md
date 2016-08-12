@@ -57,18 +57,23 @@ Notes
 
 How to read the comma delimited midiloop file:
 
+```
 **Instrument Changes**
 0,0,000,000,     Acoustic Grand Piano
+```
 
 format: midi channel, tick to send the instrument change message, Midi Bank Number, Midi Patch Number, Instrument Name
 
+```
 **Controller Changes**
 0,0,Volume,115
 0,22,Chorus Depth,75
 0,0,Pan,80
+```
 
 format: midi channel, tick to send the controller change message, Effect, Effect Level
 
+```
 **Notes**
 0,0,0,144,1,69,1
 0,1920,1920,144,528,69,120
@@ -79,6 +84,7 @@ format: midi channel, tick to send the controller change message, Effect, Effect
 0,2400,480,144,232,72,120
 0,2640,240,144,252,69,120
 0,2880,240,144,472,74,120
+```
 
 format: midi channel, tick position in song, ticks since last note, not used, note duration, note pitch, note velocity
 

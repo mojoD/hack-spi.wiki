@@ -1,4 +1,4 @@
-### Midi Background
+## Midi Background
 
 The Musical Instrument Digital Interface (MIDI) is a standard and format to record and play music using synthesizers.  A midi file contains messages that convey the note/pitch to play, when to play it, how long to play it and the velocity to play it at (i.e. how hard a piano key was hit, or string was plucked).  It also contains control parameters for which instrument to play, the volume, vibrato, reverb, chorus, etc.  A midi file is organized into tracks which contain a part of the song.  When a musician records a midi song they do not record the audio of the song, but, rather they record all the events and control parameters that can be sent to synthesizers to actually render the audio.  It is closer to a music score than it is an audio recording.  
 
@@ -6,7 +6,7 @@ Sequencers are software programs that read the midi file tracks and send the com
 
 The Midiot when using midi is in essence a Sequencer.  It plays the midi track/song and has basic mixer functions that are implemented as part of the instrument command.  You can also utilize the instrument command in Sonic Pi to directly play notes and not use midi events and controllers as input.  See section 2, Using Midiot in Sonic Pi, for more information on using the instrument command.
 
-### Translating a Midi File for Sonic Pi using midi2sonicpi.rb
+## Translating a Midi File for Sonic Pi using midi2sonicpi.rb
 
 You run the midi2sonicpi.rb program as follows:
 
@@ -77,7 +77,6 @@ format: midi channel, tick to send the controller change message, Effect, Effect
 format: midi channel, tick position in song, ticks since last note, not used, note duration, note pitch, note velocity
 
 This information is stored in a midiArray using the readMidiLoop command.  It is then passed to the instrument command which is the code that takes care of playing the song.  A deeper dive into how this is done is available in the technical details section of the Wiki.  In essence, the midiloop file uses the program change information to set the midi bank and patch for the instrument command, uses the controller information to send arguments to the SynthCollider software synthesizer for the synthdefs being used and finally loops through the notes information to play the notes and execute the corresponding sleep commands in Sonic Pi.
-
 
 In addition to generating the note data to be played, ruby code is generated for each track that you use in Sonic Pi to play the corresponding midiloop data.  In addition, to a file named AllTracks.rb that contains the ruby code to run the entire midi song in Sonic Pi.  Again, the details of what this looks like and how you use this ruby code is discussed in section 2, Using Midiot in Sonic Pi in this wiki.
 

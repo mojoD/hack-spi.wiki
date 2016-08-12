@@ -224,3 +224,69 @@ The Sample file used is also special and adheres to the RIFF wave file specifica
 
 The key information in the meta data that sets it apart from just playing samples in a software synthesizer is the sustaining loop start, end and duration information.  The sound designer building a Soundfont file listens to determine in wave file where they could loop in sample frames in order to sustain a note if it was longer than the sample length.  For example, if a you are playing a half note at 60 beats per measure, this means you would expect the note to last 2 seconds when played.  If a sample, is only 1/2 a second long this means that some how you must stretch the sample to last 2 seconds to play the half note.  This is done with a RIFF wave file by playing the first part of the sample point up to the sustain loop start, looping the portion of the sample from the sustain loop start point to the sustain loop part as many times as need and then playing the end of the sample from the sustain loop end point to the end of the sample.  The following is a picture of the sample loop in a wave file as an example:
      
+![](https://github.com/mojoD/midiloops/blob/master/zzz-RIFFwave.png)
+
+## Soundfont Implementation in Midiot for Sonic Pi
+
+The Midiot uses the information in the Soundfont file and the corresponding RIFF wave files (.wav) as the instruments used to play notes using the instrument command in Sonic Pi.  In order to use this Soundfont information you must first convert it from the encoded format it is in to something that can be read by the Midiot in Sonic Pi.  You use the sf2sonicpi.rb ruby program to do this as follows:
+
+sf2sonicpi.rb 32MbGMStereo.sf2 default
+
+Where sf2sonicpi.rb is the program, 32MbGMStereo.sf2 is the name of the soundfont file to convert and default is the name of the directory to put the converted files into.  
+
+The resulting file folder now contains a number of different files including:
++ .presets.info - contains the summary information from the soundfont file
++ BrightPiano.pisf - for each instrument the name and pisf extention (pi soundfont) 
++ BrightPiano C4.wav - all the sample wave files
+
+The .preset.info file has information about each preset including instruments to use and various settings.  The following is the line in the preset.info file represeting the Grand Piano:
+
+```
+000,000,GrandPiano,0,127,0,46,126.83622,125.06404,-0.00775,GrandPiano,0,127,0,46,126.83622,1.9379,0.00969,GrandPiano,0,127,47,71,128.60328,125.06404,-0.00775,GrandPiano,0,127,47,71,128.60328,1.9379,0.00969,GrandPiano,0,127,72,98,129.76866,125.06404,-0.00775,GrandPiano,0,127,72,98,129.76866,1.9379,0.00969,GrandPiano,0,127,99,127,0,125.06404,-0.00775,GrandPiano,0,127,99,127,0,1.9379,0.00969,GrandPiano,999,999
+
+The first 000 is the bank, the next 000 is the program/patch, the name of the instrument, velocity range start, velocity range end, note range start, note range end, low pass filter, pan, detune, next instrument to use .....
+```
+
+There is a .pisf file for each instrument in the Soundfont file.  Here is a portion of the .pisf file for the GrandPiano for notes 53 through 67:
+
+```
+GrandPiano,53,1.0,BrightPiano F3,44100,37275,0.8452,37020,37271,251,53,0
+GrandPiano,54,1.05946,BrightPiano F3,44100,37275,0.8452,37020,37271,251,53,0
+GrandPiano,55,1.12246,BrightPiano F3,44100,37275,0.8452,37020,37271,251,53,0
+GrandPiano,56,1.18921,BrightPiano F3,44100,37275,0.8452,37020,37271,251,53,0
+GrandPiano,57,1.25992,BrightPiano F3,44100,37275,0.8452,37020,37271,251,53,0
+GrandPiano,58,1.33484,BrightPiano F3,44100,37275,0.8452,37020,37271,251,53,0
+GrandPiano,59,1.41422,BrightPiano F3,44100,37275,0.8452,37020,37271,251,53,0
+GrandPiano,60,1.0,BrightPiano C4,44100,48334,1.096,48159,48326,167,60,0
+GrandPiano,61,1.05946,BrightPiano C4,44100,48334,1.096,48159,48326,167,60,0
+GrandPiano,62,1.12246,BrightPiano C4,44100,48334,1.096,48159,48326,167,60,0
+GrandPiano,63,1.18921,BrightPiano C4,44100,48334,1.096,48159,48326,167,60,0
+GrandPiano,64,1.25992,BrightPiano C4,44100,48334,1.096,48159,48326,167,60,0
+GrandPiano,65,1.0,BrightPiano F4,44100,45466,1.031,45336,45460,124,65,0
+GrandPiano,66,1.05946,BrightPiano F4,44100,45466,1.031,45336,45460,124,65,0
+GrandPiano,67,1.12246,BrightPiano F4,44100,45466,1.031,45336,45460,124,65,0
+```
+
+The format is Instrument Name, note to play, rate to use, name of sample, sample rate, sample size, sample length in secs, sustain loop start, sustain loop end, sustain loop duration in frames, base midi note of sample, pointer to next sample
+
+This information is read in by the Midiot to play a specific note.  For example, if note 62 (D4) for a half note duration was played:
++ the BrightPiano C4.wav sample file would be used
++ the sample would be played 1.12246 times faster (i.e. the rate to get C4 to D4)
++ the beginning portion of the sample would be played (frames 0 to 48158)
++ the sustaining loop from frame 48159 to 48326 would be repeated 238 times
++ the end portion of the smaple 48327 to 48344 would be played
++ it would apply the appropriate low pass filter 
++ it would apply the appropriate pan
+
+The low pass filter and pan could be overridden if the information was in the midi file being played or was provided inside of Sonic Pi and passed as an argument in the Midiot instrument command.  This processing to play the sample using the sustaining loop is done in Supercollider using the new synthdef sonic-pi_wav_looper.
+
+## Summary and Other Considerations
+
+The sf2sonicpi.rb program translates a Soundfont file to a set of files that are used by the Midiot running in Sonic Pi to play sample at the correct rate to play the pitch desired for the duration required.  
+
+The sf2sonicpi program can only be run using a Windows operating system.  This processing is very complex and as such may run into problems when converting into the Midiot needed files.  It has been only tested using a single soundfont file.  This Soundfont file was converted and the conversion default folder with all the files is available for download at:
+
+[Converted Soundfont Folder](https://www.dropbox.com/sh/4ws4o6omrbazn0r/AAC_UlC8wWJdkFjLHjT7Qhz6a?dl=0)
+
+If you want to get up and running quickly, I suggest that you just download the default folder from dropbox and start using Midiot with an already converted Soundfont file rather than go through the process described in this document.
+

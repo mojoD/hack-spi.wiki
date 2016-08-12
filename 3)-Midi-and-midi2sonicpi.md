@@ -11,6 +11,7 @@ The Midiot when using midi is in essence a Sequencer.  It plays the midi track/s
 You run the midi2sonicpi.rb program as follows:
 
 midi2sonicpi.rb georgia.mid georgia
+
 format: program name, name of the midi file to convert, folder where you want files generated to
 
 If you look at a midi file with a text editor, you will see that it is in an encoded file that makes little sense when you look at it.  The midi2sonicpi.rb ruby program was written to read the encoded midi file and create files that can be used by Sonic Pi.  When you run the program it creates an midiloop (.mloop) file and a small ruby program for each Midi Track in the midi file you are converting.  The midiloop file (.mloop) file is a human readable file that is used by the readMidiLoop command in Sonic Pi and contains Controller information like midi instrument to use, volume, reverb, chorus and vibrato and the note event information for note to play, duration to play it, when to play it and what velocity to play it.  The following is an excerpt of a midiloop file that was created by midi2sonicpi.rb:

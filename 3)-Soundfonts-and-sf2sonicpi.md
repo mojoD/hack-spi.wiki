@@ -224,7 +224,7 @@ The Sample file used is also special and adheres to the RIFF wave file specifica
 
 The key information in the meta data that sets it apart from just playing samples in a software synthesizer is the sustaining loop start, end and duration information.  The sound designer building a Soundfont file listens to determine in a wave file where they could loop in sample frames in order to sustain a note if it was longer than the sample length.  For example, if a you are playing a half note at 60 beats per measure, this means you would expect the note to last 2 seconds when played.  If a sample, is only 1/2 a second long this means that some how you must stretch the sample to last 2 seconds to play the half note.  This is done with a RIFF wave file by playing the first part of the sample point up to the sustain loop start, looping the portion of the sample from the sustain loop start point to the sustain loop end part as many times as need and then playing the end of the sample from the sustain loop end point to the end of the sample.  The following is a picture of the sample loop in a wave file as an example:
      
-![](https://github.com/mojoD/midiloops/blob/master/zzz-RIFFwave.png)
+![](https://github.com/mojoD/midiloops/blob/master/images/zzz-RIFFwave.png)
 
 ## Soundfont Implementation in Midiot for Sonic Pi
 

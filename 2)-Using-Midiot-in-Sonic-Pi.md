@@ -120,7 +120,7 @@ In Live Coding performances you probably wouldn't want to play the whole midi tr
 
 As stated earlier when you run the midi2sonicpi program a number of ruby files and midiloop (.mloop) files are generated.  The following is an example of the files generated from running the midi2sonicpi program against the midi version of the classic song Georgia by Ray Charles.
 
-![](https://github.com/mojoD/midiloops/blob/master/zzz%20-georgia.png)
+![](https://github.com/mojoD/midiloops/blob/master/images/zzz%20-georgia.png)
 
 This generated seven tracks of midi loops and corresponding ruby code to play each track separately, an AllTracks ruby program that will play the entire song in Sonic Pi and some debug files (header.txt, logfile.txt, MidiEventDump.txt).  If you load the Piano Track ruby code  into Sonic Pi buffer 1 (remember buffer 0 is housing our Base Code).  The following would be in buffer 1 and it would play the piano track:
 

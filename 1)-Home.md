@@ -44,7 +44,7 @@ The basic workflow for utilizing midithru in Sonic Pi is:
 + Start midithruServer.rb 
 + Select midi controller you want to use
 + Put midithru command in Sonic Pi passing what synth, sample or instrument to play with the keyboard
-+ Click Run the Sonic Pi to start it executing
++ Click Run in Sonic Pi to start executing midithru
 + Play your midi controller keyboard 
 
 ## Using Sonic Pi Visualizer

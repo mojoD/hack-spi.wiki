@@ -49,10 +49,10 @@ The basic workflow for utilizing midithru in Sonic Pi is:
 
 ## Using Sonic Pi Visualizer
 
-The basic workflow for utilizing the Sonic Visualizer is:
+The basic workflow for utilizing the Sonic Pi Visualizer is:
 + Make sure the init.rb program is installed 
 + Launch Sonic Pi which will load the SpiVizServer.rb via the code in init.rb
-+ Put spawnvisualizer command in Sonic Pi to launch the SpiVizClient.rb 
++ Put a spawnvisualizer command in Sonic Pi which launches SpiVizClient.rb 
 + Create "gl" commands in Sonic Pi to build Visualizer Components that are synched with the music
 + The "gl" commands are passed from Sonic Pi SpiVizServer and received by SpiVizClient via UDP
 + Enjoy the Show

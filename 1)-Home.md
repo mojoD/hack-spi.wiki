@@ -1,4 +1,4 @@
-# The Midiot for Sonic Pi
+# HackSpi for Sonic Pi
 
 ## Overview
 Welcome to the Midiot for Sonic Pi.  The Midiot is a suite of programs that can be viewed as an extension to Sonic Pi.  It adds the ability to play complete Midi files or portions of Midi files using Soundfont instruments from within Sonic Pi.  Say something about sonic pi....

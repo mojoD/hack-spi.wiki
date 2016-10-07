@@ -67,6 +67,8 @@ The basic workflow for using GetClips to insert snippets is:
 + This copies it to the clipboard
 + Paste it into Sonic Pi where it is needed
 
+## Documentation
+
 The rest of the Wiki will include user manuals and detailed technical documentation describing how the various pieces of software work behind the scenes to add these features to Sonic Pi.  This will include detailed documentation on how Soundfonts work,how Midi works within the Midiot, how midithru works, how to create visualizations using SpiViz and the best way to use GetClips during live coding.
 
 ## Table of Contents

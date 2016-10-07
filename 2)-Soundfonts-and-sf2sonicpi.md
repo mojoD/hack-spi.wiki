@@ -2,7 +2,7 @@
 
 Soundfont was originally developed by Creative Labs to support their Sound Blaster sound cards for use in General Midi Support.  It is a file format and the associated specification/standard that is used to hold information about General Midi instruments that can be used by Software Synthesizers to generate audio that sounds like real world instrument.  Midi files do note contain any sounds, only instructions to render them.  To render the midi files, sample based software synthesizers use recordings of instruments (called samples) that are stored on the computer.  Software synthesizers allow users to use Soundfont banks of instruments with their corresponding custom samples to create music from Midi or other non-audio sources.  
 
-The current Sonic Pi implementation does not utilize Soundfont instruments.  The sf2spi.rb ruby program translates a Soundfont file, which is encoded and not human readable, to a format that Midiot uses inside of Sonic Pi to generate instrument sounds.  You first run sf2sonicpi.rb against a Soundfont file to generate a folder with these Midiot readable files and then in Sonic Pi call them in to play them using the instrument command.  See section 2, Using Midiot in Sonic Pi for further information on how to use these Soundfont instruments within Sonic Pi using Midiot.
+The current Sonic Pi implementation does not utilize Soundfont instruments.  The sf2spi.rb ruby program translates a Soundfont file, which is encoded and not human readable, to a format that Midiot uses inside of Sonic Pi to generate instrument sounds.  You first run sf2spi.rb against a Soundfont file to generate a folder with these Midiot readable files and then in Sonic Pi call them in to play them using the instrument command.  See section 4, Using Midiot in Sonic Pi for further information on how to use these Soundfont instruments within Sonic Pi using Midiot.
 
 A Soundfont file has a layer concept or hierarchy as part of the standard.  Working are way up from bottom to top of the hierarchy, it starts with the Sample Layer.  The sample layer points to a sample file and has parameters about the sample like the sample name, sample rate, key/pitch of the sample, fine tuning information to slightly change the pitch.  
 
@@ -14,7 +14,7 @@ A Soundfont file has a layer concept or hierarchy as part of the standard.  Work
         Type=1
 ```
 
-The next higher level is the instrument level in a Soundfont file.  The instrument level has information for every instrument including the instrument name, sample or samples to use (an instrument can be multisample), key range to use the given sample for, the velocity range that the sample is good for, overrides for looping which is seldom used, pan information, fine tune information (usually used in panning to create a stereo effect) and other information about modulators to use like lpf, hpf, envelope info, reverb, vibrato, chorus, etc.  The following example is an instrument specification for a Grand Piano after it was decompiled from the encoded format using sf2sonicpi.rb: 
+The next higher level is the instrument level in a Soundfont file.  The instrument level has information for every instrument including the instrument name, sample or samples to use (an instrument can be multisample), key range to use the given sample for, the velocity range that the sample is good for, overrides for looping which is seldom used, pan information, fine tune information (usually used in panning to create a stereo effect) and other information about modulators to use like lpf, hpf, envelope info, reverb, vibrato, chorus, etc.  The following example is an instrument specification for a Grand Piano after it was decompiled from the encoded format using sf2spi.rb: 
 
 ```
  InstrumentName=GrandPiano
@@ -228,11 +228,11 @@ The key information in the meta data that sets it apart from just playing sample
 
 ## Soundfont Implementation in Midiot for Sonic Pi
 
-The Midiot uses the information in the Soundfont file and the corresponding RIFF wave files (.wav) as the instruments used to play notes using the instrument command in Sonic Pi.  In order to use this Soundfont information you must first convert it from the encoded format it is in to something that can be read by the Midiot in Sonic Pi.  You use the sf2sonicpi.rb ruby program to do this as follows:
+The Midiot uses the information in the Soundfont file and the corresponding RIFF wave files (.wav) as the instruments used to play notes using the instrument command in Sonic Pi.  In order to use this Soundfont information you must first convert it from the encoded format it is in to something that can be read by the Midiot in Sonic Pi.  You use the sf2spi.rb ruby program to do this as follows:
 
-sf2sonicpi.rb 32MbGMStereo.sf2 default
+sf2spi 32MbGMStereo.sf2 default
 
-Where sf2sonicpi.rb is the program, 32MbGMStereo.sf2 is the name of the soundfont file to convert and default is the name of the directory to put the converted files into.  
+Where sf2spi is the ruby program, 32MbGMStereo.sf2 is the name of the soundfont file to convert and default is the name of the directory to put the converted files into.  
 
 The resulting file folder now contains a number of different files including:
 + .presets.info - contains the summary information from the soundfont file
@@ -282,11 +282,11 @@ The low pass filter and pan could be overridden if the information was in the mi
 
 ## Summary and Other Considerations
 
-The sf2sonicpi.rb program translates a Soundfont file to a set of files that are used by the Midiot running in Sonic Pi to play sample at the correct rate to play the pitch desired for the duration required.  
+The sf2spi.rb program translates a Soundfont file to a set of files that are used by the Midiot running in Sonic Pi to play sample at the correct rate to play the pitch desired for the duration required.  
 
-The sf2sonicpi program can only be run using a Windows operating system.  This processing is very complex and as such may run into problems when converting into the Midiot needed files.  It has been only tested using a single soundfont file.  This Soundfont file was converted and the conversion default folder with all the files is available for download at:
+The sf2spi program can only be run using a Windows operating system.  This processing is very complex and as such may run into problems when converting into the Midiot needed files.  It has been only tested using a single soundfont file.  This Soundfont file was converted and the conversion default folder with all the files is available for download at:
 
 [Converted Soundfont Folder](https://www.dropbox.com/sh/4ws4o6omrbazn0r/AAC_UlC8wWJdkFjLHjT7Qhz6a?dl=0)
 
-If you want to get up and running quickly, I suggest that you just download the default folder from dropbox and start using Midiot with an already converted Soundfont file rather than go through the process described in this document.  But, if you are not faint of heart by all means give the sf2sonicpi program a whirl and convert you own soundfont files.  I will be trying some new soundfont files myself in the future and would be glad to help with any Soundfont files you are trying to convert. 
+If you want to get up and running quickly, I suggest that you just download the default folder from dropbox and start using Midiot with an already converted Soundfont file rather than go through the process described in this document.  But, if you are not faint of heart by all means give the sf2scpi program a whirl and convert you own soundfont files.  I will be trying some new soundfont files myself in the future and would be glad to help with any Soundfont files you are trying to convert. 
 

@@ -7,7 +7,9 @@ Welcome to the Hack-Spi for Sonic Pi.  This Hack-SPi Github Project is where I h
 + sf2spi.rb - decompiles soundfont files & build soundfont based instruments
 + midi2spi.rb - reads midi files and generates ruby code for sonic pi to play them
 + MidiBaseProgram.rb - "plug-in" that is loaded into Sonic Pi to provides the functionality
-+ midithruServer.rb/midithruClient.rb - play synths, samples & Soundfonts using midi controller  
++ midithruServer.rb/midithruClient.rb - play synths, samples & Soundfonts using midi controller
++ SpiViz.rb/SpiVizServer.rb - opengl based music visualizer for Sonic Pi  
++ getclips.rb - insert synths, instruments, samples, graphics using a file dialog
 
 ## Using Soundfonts in Sonic Pi
 

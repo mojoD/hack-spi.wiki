@@ -36,9 +36,41 @@ A series of short YouTube Videos have been creates as a Tutorials to show you ho
 + Use a Soundfont based instrument in traditional "Live Coding" (i.e. not using midi)
 + Mix traditional "Live Coding" and Midi using Midi-Loops to get the best of both worlds
 
-The rest of the Wiki will include user manuals and detailed technical documentation describing how the various pieces of software work behind the scenes to add midi and Soundfont features to Sonic Pi.  This will include detailed documentation on how Soundfonts work, as well as, how Midi works within the Midiot.
+## Using Midithru
+
+The basic workflow for utilizing midithru in Sonic Pi is:
++ Start midithruServer.rb 
++ Select midi controller you want to use
++ Put midithru command in Sonic Pi passing what synth, sample or instrument to play with the keyboard
++ Click Run the Sonic Pi to start it executing
++ Play your midi controller keyboard 
+
+## Using Sonic Pi Visualizer
+
+The basic workflow for utilizing the Sonic Visualizer is:
++ Make sure the init.rb program is installed 
++ Launch Sonic Pi which will load the SpiVizServer.rb via the code in init.rb
++ Put spawnvisualizer command in Sonic Pi to launch the SpiVizClient.rb 
++ Create "gl" commands in Sonic Pi to build Visualizer Components that are synched with the music
++ The "gl" commands are passed from Sonic Pi SpiVizServer and received by SpiVizClient via UDP
++ Enjoy the Show
+
+## Using GetClips
+
+The basic workflow for using GetClips to insert snippets is:
++ Execute GetClips.exe to enable F2 hot key to launch GetClips.rb
++ While using Sonic Pi hit F2 hot key when you want to Get a Clip to insert
++ A large library of clips has been created and can be downloaded here XXXXXXXX
++ Select the file with the clip in it via the GetClips file dialog 
++ This copies it to the clipboard
++ Paste it into Sonic Pi where it is needed
+
+The rest of the Wiki will include user manuals and detailed technical documentation describing how the various pieces of software work behind the scenes to add these features to Sonic Pi.  This will include detailed documentation on how Soundfonts work,how Midi works within the Midiot, how midithru works, how to create visualizations using SpiViz and the best way to use GetClips during live coding.
 
 ## Table of Contents
-+ Soundfont and sf2sonicpi Manual
-+ Midi and midi2sonicpi Manual
-+ Using Midiot in Sonic Pi Manual
++ Creating Soundfont Instruments for Sonic Pi using sf2spi Manual
++ Creating Midi Songs, Tracks and Clips using midi2spi Manual
++ Playing Midi Songs and Live Coding with Midi in Sonic Pi Manual
++ Using Midithru in Sonic Pi Manual
++ Creating Music Visualizations using SpiViz in Sonic Pi Manual
++ Inserting Clips during Live Coding Manual

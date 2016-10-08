@@ -26,7 +26,7 @@ The above example plays a bass drum (bd_haus), displays a quad (rectangle) that 
 
 ## Architecture
 
-The basic architecture of SpiViz is client/server utilizing UDP for communication.  The SpiViz server is an extension of Sonic Pi in that is a set of libraries that are "required" in the init.rb code that is executed by Sonic Pi when the program is launched.  This execution of init.rb is what makes the SpiViz commands available to be called in Sonic Pi.
+The basic architecture of SpiViz is client/server utilizing UDP for communication.  The SpiViz server is an extension of Sonic Pi in that it is a set of methods that are "required" by the init.rb code that is executed by Sonic Pi when Sonic Pi is launched.  This execution of init.rb is what makes the SpiViz commands available to be called in Sonic Pi.
 
 You start the SpiViz visualizer in Sonic Pi using the spawnvisualizer command as follows:  
 
@@ -44,7 +44,7 @@ When Sonic Pi executes a "gl" command, it takes the parameters in the gl command
 
 The key to using SpiViz to generate visualizations is to understand the various parameters associated with the gl command.  This is just like the need to fully understand Sonic Pi synth/play and sample command options to be able to generate music.
 
-Section 8 of this Wiki is the gl command reference documentation.  Much like help in Sonic Pi is used to look up synth and sample options.         
+Section 8 of this Wiki is the "gl" command reference documentation.  This portion of the Wiki can be used much like you use help in Sonic Pi is used to look up synth and sample options.  You can use Section 8 to look up the "gl" commands and their options to display visualizations.         
 
 
 

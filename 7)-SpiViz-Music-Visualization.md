@@ -22,7 +22,7 @@ live_loop :drums do
 end    
 ```
 
-The above example plays a bass drum (bd_haus), displays quad (rectangle) that is red, the rectangle is displayed for 0.4 beats and then it is killed (i.e. disappears) for 0.1 beats in the live loop.  This will create a flashing quad in time with the beat of the bass drum.
+The above example plays a bass drum (bd_haus), displays a quad (rectangle) that is red, the rectangle is displayed for 0.4 beats and then it is killed (i.e. disappears) for 0.1 beats in the live loop.  This will create a flashing quad in time with the beat of the bass drum.
 
 ## Architecture
 

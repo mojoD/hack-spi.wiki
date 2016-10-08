@@ -2,7 +2,7 @@
 
 Midithru allows you to use a midi controller (usually a keyboard) to play music using the synths, samples and soundfonts of Sonic Pi.  You can now jam along with your Sonic Pi composition.  
 
-The midithru functionality has two major pieces to it.  A client and a server.  The server connects to the midi device and sends the information on which note on the keyboard was pressed and sends it via UDP.  In addition to a note being played information from the midi controller in terms of buttons pushed, dials changed, etc are also sent.  The server sends all this type of midi data, but, in release 1 the client only acts on the notes being sent via the keyboard.  The server again gets this information, connects to UDP and sends it to a socket.
+The midithru functionality has two major pieces to it.  A client and a server.  The server connects to the midi device and gathers the information on which note on the keyboard was pressed and sends it via UDP.  In addition to a note being played information from the midi controller in terms of buttons pushed, dials changed, etc are also sent.  The server sends all this type of midi data, but, in release 1 the client only acts on the notes being sent via the keyboard.  The server again gets this information, connects to UDP and sends it to a socket.
 
 The second part of midithru is the client piece that is running in Sonic Pi.  This client portion is listening to the UDP socket that the Server is sending data on.  It receives the information on the note that was played and then issues standard Sonic Pi commands to play synths, samples or the new soundfont instruments.  Again the button pushes or dial changes from the midi controller is not yet implemented as of Release 1.  
 
